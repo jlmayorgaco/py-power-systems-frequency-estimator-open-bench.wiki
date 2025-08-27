@@ -1,15 +1,12 @@
 This sentence uses `$` delimiters to show math inline: $\sqrt{3x-1}+(1+x)^2$
 
-`This sentence uses `$` delimiters to show math inline: $\sqrt{3x-1}+(1+x)^2$`
 # Zero-Crossing Detection (ZCD) – Analysis
 
 ## 1. Signal Model
 
 Consider a single-phase sinusoidal signal with possible frequency deviation:
 
-$`
-x(t) = A \sin\!\big((\omega_0 + \Delta\omega)t + \phi \big)
-`
+$x(t) = A \sin\!\big((\omega_0 + \Delta\omega)t + \phi \big)$
 
 where:
 
