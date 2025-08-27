@@ -5,9 +5,9 @@
 
 Consider a single-phase sinusoidal signal with possible frequency deviation:
 
-\[
+$`
 x(t) = A \sin\!\big((\omega_0 + \Delta\omega)t + \phi \big)
-\]
+`
 
 where:
 
