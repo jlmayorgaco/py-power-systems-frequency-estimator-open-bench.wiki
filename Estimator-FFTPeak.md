@@ -23,6 +23,8 @@
 
 > [!TIP]
 > **Update, December 2026.** The offset is explained and has an opt-in correction ([#294](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/294), [#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)). The code fits a three-point parabola to linear Hann magnitudes, which is not Quinn's estimator; the docstring now says so. `interpolation_policy="hann-three-point-v1"` inverts the Hann main lobe instead: RMSE on a clean 60 Hz tone goes from 0.345 Hz to 0.005 Hz. With short windows many frames fall outside 40–80 Hz and are replaced by 60 Hz while still flagged valid, which hides the real error; that fallback is a known validity defect and is not fixed. The default is unchanged. Select it with `EstimatorRegistry.get("FFTPeak")(config={"fs": 10000.0, "interpolation_policy": "hann-three-point-v1"})`.
+>
+> **Validity.** An opt-in `validity_policy="in-band-v1"` withdraws `valid` when the frame has no in-band estimate ([#304](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/304)); it never changes the frequency and the default mask is unchanged. It does not catch everything: tone-free inputs, short windows and the first samples after a dropout can still be flagged valid ([#312](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/312)).
 
 ## 💡 Idea
 

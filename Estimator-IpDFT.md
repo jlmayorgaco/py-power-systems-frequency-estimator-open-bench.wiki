@@ -23,6 +23,8 @@
 
 > [!TIP]
 > **Update, December 2026.** The defect above is now documented and has an opt-in correction ([#291](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/291)). The default, `interpolation_policy="legacy-v1"`, is unchanged, so every published score still refers to it. `"hann-v1"` applies the two-point correction that matches the Hann window: on a clean 60 Hz tone the RMSE goes from 2.320 Hz to 0.007 Hz, and the largest error found on a 45–65 Hz grid is 0.0105 Hz with the default 1024-sample window (1.22 Hz with 256 samples). Under both policies an out-of-band or silent input is still reported as valid. Select it with `EstimatorRegistry.get("IpDFT")(config={"fs": 10000.0, "interpolation_policy": "hann-v1"})`.
+>
+> **Validity.** An opt-in `validity_policy="in-band-v1"` withdraws `valid` when the frame has no in-band estimate ([#304](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/304)); it never changes the frequency and the default mask is unchanged. It does not catch everything: tone-free inputs, short windows and the first samples after a dropout can still be flagged valid ([#312](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/312)).
 
 ## 💡 Idea
 
