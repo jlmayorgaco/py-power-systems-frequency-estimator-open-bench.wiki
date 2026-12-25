@@ -22,6 +22,8 @@
 
 > [!TIP]
 > **Update, December 2026.** The ripple is now attributed by ablation ([#292](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/292)): it comes from the forward-Euler quadrature generator. The 0.396 Hz peak-to-peak ripple on a clean tone drops to 0.012 Hz with Heun integration and to zero with the trapezoidal rule. This was an analysis only; the estimator is unchanged.
+>
+> **Channel access.** The registered method reads phase a only; no registered estimator reads three measured channels ([#308](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/308), [#226](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/226)). On a sag that affects only phases b and c it therefore sees no sag.
 
 ## 💡 Idea
 

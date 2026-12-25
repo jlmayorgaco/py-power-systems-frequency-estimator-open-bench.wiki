@@ -20,6 +20,9 @@
 > `EKF_Freq` and `UKF`; see "Default-configuration behaviour". For this two-state model and these settings the
 > cubature rule gave no measurable advantage over the EKF.
 
+> [!TIP]
+> **Update, December 2026.** **Startup and the 20 Hz floor.** Like `UKF`, this filter limits its internal frequency to no less than half of `MIN_VALID_FREQ_HZ` (20 Hz). In the capture study of [#279](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/279) it loses the same twelve archived records as `UKF` when given `UKF`'s tuned noise pair. See the [UKF page](Estimator-UKF) for what the floor does to a record that loses lock at startup.
+
 ## 💡 Idea
 
 The cubature Kalman filter (Arasaratnam & Haykin, 2009) approximates the Gaussian-weighted integrals of the

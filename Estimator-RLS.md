@@ -22,6 +22,9 @@
 > estimate converges with a time constant of about 1 s, far longer than the 1000-sample structural latency
 > suggests. Both effects are verified by experiment and detailed under Implementation.
 
+> [!TIP]
+> **Update, December 2026.** **Tail errors.** In a paired study on new records ([#280](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/280)) the default `RLS` has a higher 99th-percentile error than the frozen `rls` control in 56 of 60 blocks in three strata. After a frequency step the size of the excursion is set mainly by the phase of the wave at the event and by the covariance accumulated before it, not by the noise draw: the same record gives 5.5 to 3,100 Hz at different phases (post hoc).
+
 ## 💡 Idea
 
 A sampled sinusoid obeys a two-term linear recurrence whose first coefficient depends only on its frequency.

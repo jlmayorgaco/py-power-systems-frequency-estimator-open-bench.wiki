@@ -23,6 +23,8 @@
 
 > [!TIP]
 > **Update, December 2026.** The source text was corrected to match the code ([#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)): the decoupling network removes the 2ω ripple caused by the imperfect quadrature pair, and it is not a harmonic filter. With 5 % third and 3 % fifth harmonic the default loop gave 0.305 Hz RMSE against 0.232 Hz for SRF_PLL; on a clean tone it gave 0.000 Hz against 0.140 Hz. No executed code changed.
+>
+> **Channel access.** The registered method reads phase a only; no registered estimator reads three measured channels ([#308](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/308), [#226](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/226)). On a sag that affects only phases b and c it therefore sees no sag.
 
 ## 💡 Idea
 

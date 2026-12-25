@@ -14,6 +14,9 @@
 
 ---
 
+> [!TIP]
+> **Update, December 2026.** **Held readings and lost samples.** The method holds each reading until the next crossing, so on a clean 50 Hz tone it can repeat one value for about 580 ms while still measuring, and the per-sample 99th-percentile error is in practice the maximum ([#280](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/280)). A lost sample (NaN) can create a false crossing, which the estimator reports as a new reading; the freshness collector of [#278](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/278) rejects such updates, but the estimator itself is unchanged.
+
 ## 💡 Idea
 
 A sinusoid changes sign twice per cycle, so the time between two consecutive sign changes is half a period.

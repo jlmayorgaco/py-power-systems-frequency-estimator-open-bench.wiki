@@ -21,6 +21,9 @@
 > shows 7–12 Hz RMSE at 30–40 dB SNR and still about 8 Hz at 80 dB. The hold logic keeps the output inside
 > 40–80 Hz and flagged `valid`, so the failure is not signalled. Verified by experiment (see below).
 
+> [!TIP]
+> **Update, December 2026.** **Noise.** In the three-phase study of [#226](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/226) the method passes the clean-tone check and then reaches mean errors of 9.3 to 16.2 Hz at 40 dB SNR.
+
 ## 💡 Idea
 
 The Teager–Kaiser energy operator (TKEO) measures, from three consecutive samples, a quantity proportional

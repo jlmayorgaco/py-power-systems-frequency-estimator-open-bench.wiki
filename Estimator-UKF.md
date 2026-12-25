@@ -25,6 +25,8 @@
 
 > [!TIP]
 > **Update, December 2026.** The crash described above is fixed ([#293](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/293)). The constructor now raises a clear `ValueError` when α²(L+κ) ≤ 0, and `kappa = -2.0` was removed from the tuning grid. Output with the default configuration is unchanged. A new test builds every registered estimator once for each value in its tuning grid.
+>
+> **Startup and the 20 Hz floor.** The filter limits its internal frequency to no less than half of `MIN_VALID_FREQ_HZ` (20 Hz). A study on new records ([#279](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/279)) found that with the tuned noise pair and RMS amplitude the filter loses 35 of 720 records at 60 Hz from a matched start; the lost records stay near 20 Hz. With the original noise parameters none is lost. A post-hoc sweep shows the floor decides whether a lost record returns: at 50 Hz the same losses appear when the floor is lowered in proportion, so the absence of losses at 50 Hz is not evidence of a robust startup. The twelve failures recorded earlier are startup losses, not rounding. No correction has been validated.
 
 ## 💡 Idea
 

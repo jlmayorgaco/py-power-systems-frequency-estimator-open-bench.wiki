@@ -26,6 +26,8 @@
 
 > [!TIP]
 > **Update, December 2026.** The step behaviour is now characterised ([#295](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/295)). After a step from f₁ to f₂ at time t₀ since `reset()`, the output follows f(t) = f₂ + (f₁ − f₂)·t₀/t: it is the mean frequency since reset. Reaching 95 % of the step therefore takes 19 s when the step occurs at 1 s and 190 s when it occurs at 10 s. None of the ten `q`/`r` pairs tried turns it into a tracker, so no configuration is offered as a fix. The estimator is unchanged.
+>
+> **Near-zero input.** The state is limited to 40–80 Hz. In the three-phase study of [#226](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/226), an input that falls to 0.02 pu during a fault drives the estimate to the 40 Hz limit at 50 Hz nominal, and the error just after the fault rises from about 590 to about 7,965 mHz (586 to 3,709 mHz at 60 Hz). The cause is the input amplitude, not the sequence front end used in that study.
 
 ## 💡 Idea
 

@@ -20,6 +20,9 @@
 > large default process noise, not the Kalman recursion itself; see "Default-configuration behaviour" below.
 > Treat default results as a known-bad operating point, not as the capability of the EKF.
 
+> [!TIP]
+> **Update, December 2026.** **Startup and the 20 Hz floor.** Like `UKF`, this filter limits its internal frequency to no less than half of `MIN_VALID_FREQ_HZ` (20 Hz). In the capture study of [#279](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/279) it loses the same twelve archived records as `UKF` when given `UKF`'s tuned noise pair. See the [UKF page](Estimator-UKF) for what the floor does to a record that loses lock at startup.
+
 ## 💡 Idea
 
 A sinusoid of unknown phase and frequency is a nonlinear function of its state, so the Kalman filter cannot be
