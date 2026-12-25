@@ -21,6 +21,9 @@
 > one-directional and uses a moving average, not the cross-coupled network of the original paper. It does
 > not reject harmonics: on the harmonic demo signal it is worse than `SRF_PLL` (see the note below).
 
+> [!TIP]
+> **Update, December 2026.** The source text was corrected to match the code ([#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)): the decoupling network removes the 2ω ripple caused by the imperfect quadrature pair, and it is not a harmonic filter. With 5 % third and 3 % fifth harmonic the default loop gave 0.305 Hz RMSE against 0.232 Hz for SRF_PLL; on a clean tone it gave 0.000 Hz against 0.140 Hz. No executed code changed.
+
 ## 💡 Idea
 
 Under unbalanced three-phase voltages, the vector seen by a synchronous-reference-frame PLL is the sum of a

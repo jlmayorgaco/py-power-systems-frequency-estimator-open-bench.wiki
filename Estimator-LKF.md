@@ -24,6 +24,9 @@
 >    output converges to the **average frequency since reset**, not to the instantaneous frequency. The
 >    estimator is accurate on stationary signals only (verified, see "Default-configuration behaviour").
 
+> [!TIP]
+> **Update, December 2026.** The step behaviour is now characterised ([#295](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/295)). After a step from f₁ to f₂ at time t₀ since `reset()`, the output follows f(t) = f₂ + (f₁ − f₂)·t₀/t: it is the mean frequency since reset. Reaching 95 % of the step therefore takes 19 s when the step occurs at 1 s and 190 s when it occurs at 10 s. None of the ten `q`/`r` pairs tried turns it into a tracker, so no configuration is offered as a fix. The estimator is unchanged.
+
 ## 💡 Idea
 
 For a sinusoid of *known* frequency the voltage is linear in its in-phase and quadrature coefficients, and a

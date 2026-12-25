@@ -24,6 +24,9 @@
 > labels the family `Recursive` and the complexity `O(N²)`; the method is a block method with cost linear in
 > $`N`$ per solve.
 
+> [!TIP]
+> **Update, December 2026.** The oscillation is explained and has an opt-in correction ([#294](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/294), [#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)). The code maximises an unweighted periodogram, which ignores the image term of a real sinusoid; the docstring now describes it that way. `criterion_policy="real-ls-v1"` solves the exact least-squares fit of a real sinusoid: RMSE on a noiseless 60 Hz tone goes from 0.603 Hz to below 0.00002 Hz. With 0.1 pu of DC offset it still leaves 0.277 Hz. The default is unchanged. Select it with `EstimatorRegistry.get("WLS")(config={"fs": 10000.0, "criterion_policy": "real-ls-v1"})`.
+
 ## 💡 Idea
 
 For a single sinusoid in white noise, the least-squares (and maximum-likelihood) frequency estimate is the

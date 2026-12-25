@@ -22,6 +22,9 @@
 > sample. Also, the tuning-parameter description in the source states the bin spacing in mHz; the real
 > spacing $`f_s/N`$ is 19.5 **Hz** for $`N = 512`$.
 
+> [!TIP]
+> **Update, December 2026.** The source text was corrected to match the code ([#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)): the tuning description now gives the bin width in Hz (19.5 Hz at N = 512 and 9.8 Hz at N = 1024, at 10 kHz), not mHz. No executed code changed.
+
 ## 💡 Idea
 
 Only the neighbourhood of the nominal frequency matters, so a full FFT is unnecessary. The Goertzel

@@ -21,6 +21,9 @@
 > tenths of a hertz that does not average out (see "Default-configuration behaviour" below). Treat this page
 > as the description of a simple spectral baseline, not of a calibrated interpolated-DFT method.
 
+> [!TIP]
+> **Update, December 2026.** The offset is explained and has an opt-in correction ([#294](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/294), [#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)). The code fits a three-point parabola to linear Hann magnitudes, which is not Quinn's estimator; the docstring now says so. `interpolation_policy="hann-three-point-v1"` inverts the Hann main lobe instead: RMSE on a clean 60 Hz tone goes from 0.345 Hz to 0.005 Hz. With short windows many frames fall outside 40–80 Hz and are replaced by 60 Hz while still flagged valid, which hides the real error; that fallback is a known validity defect and is not fixed. The default is unchanged. Select it with `EstimatorRegistry.get("FFTPeak")(config={"fs": 10000.0, "interpolation_policy": "hann-three-point-v1"})`.
+
 ## 💡 Idea
 
 A sinusoid concentrates its energy in one spectral line. Take the last $`N`$ samples, taper them with a Hann

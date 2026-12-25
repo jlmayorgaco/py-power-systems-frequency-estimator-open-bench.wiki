@@ -23,6 +23,9 @@
 >   not as an inflated R. The accuracy figures quoted in the class docstring (≈0.005 Hz on a pure tone,
 >   ≈0.12 Hz at 20 dB SNR) were not reproduced with the defaults (measured 0.405 Hz and 0.504 Hz).
 
+> [!TIP]
+> **Update, December 2026.** The source text was corrected to match the code ([#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)): only the measurement noise R is adapted online; the process noise Q stays fixed. The accuracy figures the docstring used to quote were removed because they did not reproduce. No executed code changed.
+
 ## 💡 Idea
 
 The robust adaptive EKF adds two mechanisms to the phase/frequency EKF. *Robustness*: a Huber M-estimator

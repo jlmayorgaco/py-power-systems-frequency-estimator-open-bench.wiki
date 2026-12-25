@@ -23,6 +23,9 @@
 > - `kappa = -2.0`, a value listed in the estimator's own tuning grid, raises `ZeroDivisionError` in `reset()`
 >   (verified), because $`L+\kappa = 0`$ makes $`L+\lambda = 0`$.
 
+> [!TIP]
+> **Update, December 2026.** The crash described above is fixed ([#293](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/293)). The constructor now raises a clear `ValueError` when α²(L+κ) ≤ 0, and `kappa = -2.0` was removed from the tuning grid. Output with the default configuration is unchanged. A new test builds every registered estimator once for each value in its tuning grid.
+
 ## 💡 Idea
 
 Instead of linearising the measurement function with a Jacobian (EKF), the unscented Kalman filter propagates a

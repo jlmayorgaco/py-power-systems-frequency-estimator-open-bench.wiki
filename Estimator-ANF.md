@@ -21,6 +21,9 @@
 > code is the direct-form constrained notch, not a lattice. The effect of the pole radius `r` on speed and
 > noise is the opposite of what its tuning description says (see "Default-configuration behaviour").
 
+> [!TIP]
+> **Update, December 2026.** The source text was corrected to match the code ([#296](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/296)): at fixed μ, a pole radius `r` closer to 1 gives a narrower notch but a faster and noisier response. Raising `r` from 0.90 to 0.995 cut the 95 % step time from 3.10 s to 0.008 s and raised the noisy-tone RMSE from 0.0016 Hz to 0.110 Hz. No executed code changed.
+
 ## 💡 Idea
 
 A notch filter removes one frequency and passes everything else. If the notch sits exactly on the

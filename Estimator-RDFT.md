@@ -21,6 +21,9 @@
 > ≈ 11 Hz reported for every scenario in the project's coverage matrix. No combination in the declared tuning grid
 > brings the clean-tone RMSE below ≈ 0.8 Hz. The cause and a verified remedy are given under Implementation.
 
+> [!TIP]
+> **Update, December 2026.** The default-window error is explained and has an opt-in correction ([#294](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/294)). With 256 samples (1.536 cycles of 60 Hz) the negative-frequency image is not cancelled. `window_policy="nominal-cycles-v1"` uses a whole number of nominal cycles: the RMSE on a clean 60 Hz tone goes from 11.057 Hz to 0, and the structural latency rises from 256 to 500 samples. It is exact only at nominal frequency; a tone 1 Hz away leaves about 0.70 Hz. The default is unchanged. Select it with `EstimatorRegistry.get("RDFT")(config={"fs": 10000.0, "window_policy": "nominal-cycles-v1"})`.
+
 ## 💡 Idea
 
 A sliding DFT keeps one complex DFT coefficient of the most recent $`N`$ samples up to date with a constant
