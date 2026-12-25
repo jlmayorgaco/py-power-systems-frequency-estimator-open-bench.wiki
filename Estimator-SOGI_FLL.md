@@ -21,6 +21,9 @@
 > Results obtained with the defaults mostly reflect the 60 Hz initial value plus a slow drift. The source
 > docstring also calls the loop "unnormalised", but the code divides the error by the signal energy.
 
+> [!TIP]
+> **Update, December 2026.** The slow response is explained and has an opt-in correction ([#292](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/292)). The code divides by signal energy but omits the factor k·ω of the normalised FLL, so the time constant is k·ω/γ, about 10.5 s at 60 Hz. The steady offset is a separate effect of the Heun integration; the true equilibrium for a 60 Hz tone is 59.212 Hz. The default `adaptation_policy="legacy-v1"` is unchanged. `"normalized-v1"` restores the factor and tracks within tens of milliseconds, at a price: it reports large errors as valid during a cold start (up to 8.6 Hz), after a 90° phase jump (up to 9.8 Hz) and inside a signal dropout (about 19 Hz), where the slow legacy loop barely moves. Select it with `EstimatorRegistry.get("SOGI_FLL")(config={"fs": 10000.0, "adaptation_policy": "normalized-v1"})`.
+
 ## 💡 Idea
 
 A second-order generalized integrator (SOGI) is a resonator tuned at $`\hat\omega`$. Fed with the voltage, it

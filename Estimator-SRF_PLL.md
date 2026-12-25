@@ -20,6 +20,9 @@
 > PI output (proportional term included, no output filter), and with the default gains it carries a
 > deterministic 120 Hz ripple of about 0.2 Hz peak even on a clean 60 Hz tone (see the note below).
 
+> [!TIP]
+> **Update, December 2026.** The ripple is now attributed by ablation ([#292](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/292)): it comes from the forward-Euler quadrature generator. The 0.396 Hz peak-to-peak ripple on a clean tone drops to 0.012 Hz with Heun integration and to zero with the trapezoidal rule. This was an analysis only; the estimator is unchanged.
+
 ## 💡 Idea
 
 A synchronous-reference-frame PLL rotates the measured voltage vector into a frame that spins at the

@@ -21,6 +21,9 @@
 > positive-sequence calculation. In addition, the default gain gives a frequency-loop time constant of
 > roughly 10 s, so with defaults the estimate stays close to its 60 Hz initial value.
 
+> [!TIP]
+> **Update, December 2026.** The slow response is explained and has an opt-in correction ([#292](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/292)). The code divides by signal energy but omits the factor k·ω of the normalised FLL, so the time constant is k·ω/γ, about 10.5 s at 60 Hz. The second SOGI cell only refilters the same single-phase signal, so the estimator is now documented as a single-cell loop. The default `adaptation_policy="legacy-v1"` is unchanged. `"normalized-v1"` restores the factor and tracks within tens of milliseconds, at a price: it reports large errors as valid during a cold start (up to 8.0 Hz), after a 90° phase jump (up to 16.0 Hz) and inside a signal dropout (about 19 Hz), where the slow legacy loop barely moves. Select it with `EstimatorRegistry.get("DSOGI_FLL")(config={"fs": 10000.0, "adaptation_policy": "normalized-v1"})`.
+
 ## 💡 Idea
 
 The dual second-order generalized integrator FLL (DSOGI-FLL) is a three-phase synchronisation method. The
