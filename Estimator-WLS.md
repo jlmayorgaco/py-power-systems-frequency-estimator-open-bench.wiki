@@ -2,7 +2,7 @@
 
 # Windowed Least Squares
 
-![registry id: WLS](https://img.shields.io/badge/registry%20id-WLS-1F3B64) ![family: Recursive](https://img.shields.io/badge/family-Recursive-245780) ![complexity: O(N²)](https://img.shields.io/badge/complexity-O%28N%C2%B2%29-6B7280) ![output: block](https://img.shields.io/badge/output-block-227357) ![structural latency: 512 samples · 51.2 ms @ 10 kHz](https://img.shields.io/badge/structural%20latency-512%20samples%20%C2%B7%2051.2%20ms%20%40%2010%20kHz-245780)
+![registry id: WLS](https://img.shields.io/badge/registry%20id-WLS-1F3B64) ![family: Spectral](https://img.shields.io/badge/family-Spectral-245780) ![complexity: O(N)](https://img.shields.io/badge/complexity-O%28N%29-6B7280) ![output: block](https://img.shields.io/badge/output-block-227357) ![structural latency: 512 samples · 51.2 ms @ 10 kHz](https://img.shields.io/badge/structural%20latency-512%20samples%20%C2%B7%2051.2%20ms%20%40%2010%20kHz-245780)
 
 | | |
 |---|---|
@@ -21,7 +21,7 @@
 > negative-frequency image, by up to ±0.9 Hz depending on where the window starts in the cycle. This produces the
 > ≈ 0.6–0.7 Hz RMSE seen on every signal, including a clean steady 60 Hz tone. An exact least-squares sinusoid fit
 > on the same windows returns 60.000 Hz. Details and verification are under Implementation. The registry also
-> labels the family `Recursive` and the complexity `O(N²)`; the method is a block method with cost linear in
+> labelled the family `Recursive` and the complexity `O(N²)` until December 2026 ([#305](https://github.com/jlmayorgaco/py-power-systems-frequency-estimator-open-bench/issues/305) corrected them to `Spectral` and `O(N)`); the method is a block method with cost linear in
 > $`N`$ per solve.
 
 > [!TIP]

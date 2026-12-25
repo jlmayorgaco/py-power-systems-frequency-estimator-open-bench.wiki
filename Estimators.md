@@ -70,7 +70,7 @@ Zero crossings, recursive DFT and least-squares fits updated sample by sample.
 | [Recursive DFT](Estimator-RDFT) | `RDFT` | O(1) | 256 samples · 25.6 ms | 11.06 Hz |
 | [Recursive Least Squares](Estimator-RLS) | `RLS` | O(1) | 1000 samples · 100.0 ms | 371.6 mHz |
 | [RLS with Variable Forgetting Factor](Estimator-RLS_VFF) | `RLS_VFF` | O(1) | 1000 samples · 100.0 ms | 315.6 mHz |
-| [Windowed Least Squares](Estimator-WLS) | `WLS` | O(N²) | 512 samples · 51.2 ms | 604.8 mHz |
+| [Windowed Least Squares](Estimator-WLS) | `WLS` | O(N) | 512 samples · 51.2 ms | 604.8 mHz |
 
 ## 🧮 Parametric (subspace) methods
 
